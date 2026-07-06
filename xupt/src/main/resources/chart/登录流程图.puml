@@ -1,0 +1,91 @@
+@startuml 购物商城系统架构图
+
+' 设置全局样式 - 无阴影、透明背景
+skinparam shadowing false
+skinparam backgroundColor transparent
+skinparam monochrome true
+skinparam handwritten false
+skinparam defaultFontName Microsoft YaHei
+skinparam packageStyle rectangle
+
+' 设置所有元素为透明背景
+skinparam component {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam package {
+  BackgroundColor transparent
+  BorderColor black
+}
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam database {
+  BackgroundColor white
+  BorderColor black
+}
+
+' 前端展示层
+package "前端展示层" as frontend {
+  rectangle "用户界面组件" as ui
+  rectangle "商品页面" as product_page
+  rectangle "状态管理" as state_mgmt
+
+  ui -down-> product_page
+  ui -down-> state_mgmt
+}
+
+' 数据服务层
+package "数据服务层" as dataservice {
+  rectangle "API接口" as api
+  rectangle "数据传输对象" as dto
+  rectangle "工具类" as utils
+
+  api <-right-> dto
+  api -down-> utils
+}
+
+' 业务逻辑层
+package "业务逻辑层" as business {
+  rectangle "价格预测" as price_predict
+  rectangle "商品推荐" as product_recommend
+  rectangle "评价系统" as review_system
+  rectangle "收藏管理" as collection_mgmt
+  rectangle "购物车" as shopping_cart
+  rectangle "订单管理" as order_mgmt
+  rectangle "用户管理" as user_mgmt
+  rectangle "商品管理" as product_mgmt
+
+  ' 水平排列这些组件
+  price_predict -[hidden]right-> product_recommend
+  product_recommend -[hidden]right-> review_system
+  review_system -[hidden]right-> collection_mgmt
+  collection_mgmt -[hidden]right-> shopping_cart
+  shopping_cart -[hidden]right-> order_mgmt
+  order_mgmt -[hidden]right-> user_mgmt
+  user_mgmt -[hidden]right-> product_mgmt
+}
+
+' 基础服务层
+package "基础服务层" as infrastructure {
+  rectangle "Redis缓存" as redis
+  rectangle "SpringBoot后端" as springboot
+  rectangle "Flask预测服务" as flask
+
+  ' 水平排列这些组件
+  redis -[hidden]right-> springboot
+  springboot -[hidden]right-> flask
+}
+
+' 连接关系
+frontend -down-> dataservice
+dataservice -down-> business
+business -down-> infrastructure
+
+' 调整布局以匹配图片
+frontend -[hidden]down- dataservice
+dataservice -[hidden]down- business
+business -[hidden]down- infrastructure
+
+@enduml

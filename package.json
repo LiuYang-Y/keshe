@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@wangeditor/editor": "^5.1.23",
+    "@wangeditor/editor-for-vue": "^5.1.12",
+    "element-plus": "^2.9.8",
+    "jwt-decode": "^4.0.0",
+    "pinia": "^3.0.2",
+    "wangeditor": "^4.7.15"
+  }
+}

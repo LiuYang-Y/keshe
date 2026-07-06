@@ -1,0 +1,45 @@
+购物商城系统后端工程目录结构
+-------------------------------
+
+xupt
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   └── com.example.xupt
+│   │   │       ├── controller (控制器层)
+│   │   │       ├── service (服务层)
+│   │   │       ├── mapper (数据访问层)
+│   │   │       ├── pojo (实体类)
+│   │   │       ├── config (配置类)
+│   │   │       ├── utils (工具类)
+│   │   │       ├── common (公共类)
+│   │   │       ├── interceptors (拦截器)
+│   │   │       ├── exception (异常处理)
+│   │   │       ├── spark (星火AI模型)
+│   │   │       └── scheduler (定时任务)
+│   │   │
+│   │   └── resources
+│   │       ├── mapper (MyBatis XML映射文件)
+│   │       ├── sql (数据库结构文件)
+│   │       └── chart (统计图表资源)
+│   │
+│   └── test (测试代码)
+│
+└── pom.xml (依赖管理配置)
+
+项目架构说明
+-----------
+* Controller层：负责接收和处理前端请求，调用Service层的业务逻辑
+* Service层：实现业务逻辑，调用Mapper层进行数据操作
+* Mapper层：数据访问层，通过MyBatis与数据库交互
+* POJO层：实体类，对应数据库表结构
+
+技术栈
+------
+* Java JDK 17
+* Spring Boot 3.1.3
+* MyBatis / MyBatis-Plus
+* MySQL 8.0
+* Redis缓存
+* 支付宝支付集成
+* 星火大模型AI集成 

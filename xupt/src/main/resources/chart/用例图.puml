@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor transparent
+skinparam packageBackgroundColor transparent
+skinparam componentBackgroundColor transparent
+skinparam databaseBackgroundColor transparent
+
+package "前端服务器 (Nginx)" {
+  [Vue 3前端应用]
+}
+
+package "后端服务器 (Tomcat)" {
+  [Spring Boot后端]
+}
+
+package "AI服务器 (Flask)" {
+  [Flask AI服务]
+}
+
+database "MySQL数据库服务器" {
+  [MySQL数据库]
+}
+
+[Vue 3前端应用] --> [Spring Boot后端] : HTTP/RESTful API
+[Spring Boot后端] --> [Flask AI服务] : 请求AI服务
+[Flask AI服务] --> [Spring Boot后端] : 返回处理结果
+[Spring Boot后端] --> [MySQL数据库] : JDBC连接
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+
+' 去除背景色
+skinparam backgroundColor white
+skinparam actorBackgroundColor white
+skinparam participantBackgroundColor white
+skinparam databaseBackgroundColor white
+skinparam altBackgroundColor white
+
+actor 用户 as User
+participant "商城主页" as HomePage
+participant "推荐服务API" as RecommendAPI
+participant "推荐服务" as RecommendService
+database "数据库" as DB
+
+User -> HomePage: 访问商城主页
+HomePage -> RecommendAPI: 请求个性化推荐商品
+RecommendAPI -> RecommendService: 调用推荐服务
+RecommendService -> DB: 查询用户行为数据（订单/收藏）
+
+
+RecommendService -> RecommendService: 内部生成推荐结果
+
+RecommendService --> RecommendAPI: 返回推荐商品列表
+RecommendAPI --> HomePage: 返回推荐商品数据
+HomePage -> User: 展示"为你推荐"商品列表
+
+@enduml

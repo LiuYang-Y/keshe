@@ -1,0 +1,41 @@
+购物商城系统前端工程目录结构
+-------------------------------
+
+mall_system
+├── src
+│   ├── api (接口请求)
+│   ├── assets (静态资源)
+│   ├── components (组件)
+│   ├── views (视图页面)
+│   ├── router (路由配置)
+│   ├── store (状态管理)
+│   ├── stores (Pinia状态管理)
+│   ├── utils (工具类)
+│   ├── layout (布局组件)
+│   ├── pojo (数据模型)
+│   └── dto (数据传输对象)
+│
+├── public (公共资源)
+├── node_modules (依赖包)
+├── index.html (入口HTML)
+├── vite.config.js (Vite配置)
+├── package.json (项目配置)
+└── jsconfig.json (JS配置)
+
+前端架构说明
+-----------
+* 采用Vue 3 + Vite构建的前端项目
+* views: 包含用户界面和管理界面的所有页面
+* components: 可复用的UI组件
+* api: 与后端接口交互的封装
+* router: 前端路由管理
+* store/stores: 状态管理
+
+技术栈
+------
+* Vue 3.3.4
+* Vite 4.4.11
+* Element Plus
+* Axios
+* Vue Router
+* ECharts 

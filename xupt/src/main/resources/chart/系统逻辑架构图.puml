@@ -1,0 +1,28 @@
+@startuml 价格预测流程图
+actor 用户 as User
+participant "商品详情页" as ProductPage
+participant "价格预测控制器" as Controller
+participant "预测服务API" as PredictionAPI
+database "商品数据库" as DB
+
+User -> ProductPage: 查看商品详情
+ProductPage -> Controller: 请求商品价格预测
+Controller -> DB: 查询是否有缓存预测
+alt 有缓存预测
+    DB --> Controller: 返回缓存数据
+else 无缓存预测
+    Controller -> PredictionAPI: 调用预测服务
+    PredictionAPI --> Controller: 返回预测结果
+    Controller -> DB: 缓存预测结果
+end
+Controller --> ProductPage: 返回预测数据
+ProductPage -> User: 显示预测价格和趋势
+
+User -> ProductPage: 点击刷新预测
+ProductPage -> Controller: 强制更新预测请求
+Controller -> PredictionAPI: 调用预测服务
+PredictionAPI --> Controller: 返回最新预测
+Controller -> DB: 更新缓存数据
+Controller --> ProductPage: 返回更新结果
+ProductPage -> User: 显示最新预测数据
+@enduml

@@ -1,0 +1,417 @@
+{
+  "info": {
+    "_postman_id": "d3e6fd2e-b99c-4a97-9f18-d6f4d5e97f8c",
+    "name": "用户更新修复测试",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "管理员登录",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "if (jsonData.code === 1 && jsonData.data) {",
+              "    pm.environment.set(\"adminToken\", jsonData.data);",
+              "    console.log(\"已保存管理员令牌\");",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\": \"hwy\",\n    \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "login"
+          ]
+        },
+        "description": "管理员登录获取令牌"
+      },
+      "response": []
+    },
+    {
+      "name": "查询所有用户",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// 测试响应状态码",
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "// 测试返回结构",
+              "pm.test(\"返回正确的数据结构\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(1);",
+              "    pm.expect(jsonData.msg).to.equal(\"success\");",
+              "    pm.expect(jsonData.data).to.be.an(\"object\");",
+              "    pm.expect(jsonData.data.list).to.be.an(\"array\");",
+              "    ",
+              "    // 如果有用户数据，保存第一个用户的ID用于后续测试",
+              "    if (jsonData.data.list.length > 0) {",
+              "        pm.environment.set(\"testUserId\", jsonData.data.list[0].id);",
+              "        console.log(\"已保存测试用户ID: \" + jsonData.data.list[0].id);",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/search-users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "search-users"
+          ]
+        },
+        "description": "查询所有用户，并保存第一个用户的ID用于后续测试"
+      },
+      "response": []
+    },
+    {
+      "name": "更新用户信息 - 正确的status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"用户更新成功\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(1);",
+              "    pm.expect(jsonData.msg).to.equal(\"用户信息更新成功\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"测试用户 - 更新\",\n    \"status\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/users/{{testUserId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "users",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "使用正确的status值(1)更新用户信息"
+      },
+      "response": []
+    },
+    {
+      "name": "更新用户信息 - 另一个正确的status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"用户更新成功\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(1);",
+              "    pm.expect(jsonData.msg).to.equal(\"用户信息更新成功\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"测试用户 - 禁用\",\n    \"status\": 0\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/users/{{testUserId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "users",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "使用正确的status值(0)更新用户信息"
+      },
+      "response": []
+    },
+    {
+      "name": "更新用户信息 - 无需status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"用户更新成功\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(1);",
+              "    pm.expect(jsonData.msg).to.equal(\"用户信息更新成功\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"测试用户 - 仅更新名称\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/users/{{testUserId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "users",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "不提供status字段，仅更新名称"
+      },
+      "response": []
+    },
+    {
+      "name": "更新用户信息 - 错误的status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"无效的status被正确拒绝\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(0);",
+              "    pm.expect(jsonData.msg).to.include(\"状态值无效\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"测试用户 - 错误状态\",\n    \"status\": 2\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/users/{{testUserId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "users",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "使用无效的status值(2)更新用户信息"
+      },
+      "response": []
+    },
+    {
+      "name": "获取用户详情",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为200\", function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"返回正确的用户信息\", function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.code).to.equal(1);",
+              "    pm.expect(jsonData.data).to.be.an(\"object\");",
+              "    pm.expect(jsonData.data.id).to.equal(Number(pm.environment.get(\"testUserId\")));",
+              "    pm.expect(jsonData.data.name).to.equal(\"测试用户 - 仅更新名称\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/auth/admin/users/{{testUserId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "auth",
+            "admin",
+            "users",
+            "{{testUserId}}"
+          ]
+        },
+        "description": "验证用户信息更新结果"
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
